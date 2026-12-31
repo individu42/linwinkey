@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=LinWinKey
+Comment=CW serial keyer controller and XML-RPC bridge
+Exec=linwinkey
+Icon=linwinkey
+Categories=Network;HamRadio;
+StartupWMClass=linwinkey
+Terminal=false
