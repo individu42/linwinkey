@@ -29,10 +29,16 @@ A lightweight C++20 / Qt6 CW serial keyer controller and XML-RPC bridge for Linu
 
 ## Installation (Debian / Ubuntu / Linux Mint)
 
-Download `linwinkey_1.0.0_amd64.deb` from the [Releases](https://github.com/individu42/linwinkey/releases) page and install:
+Download [`linwinkey_1.0.0_amd64.deb`](https://github.com/individu42/linwinkey/releases/download/v1.0.0/linwinkey_1.0.0_amd64.deb) (or browse all [Releases](https://github.com/individu42/linwinkey/releases)) and install:
 
 ```bash
 sudo apt install ./linwinkey_1.0.0_amd64.deb
+```
+
+Make sure your user is in the `dialout` group for serial port access (log out and back in after adding):
+
+```bash
+sudo usermod -aG dialout "$USER"
 ```
 
 Launch from your application menu (**LinWinKey**) or run:
@@ -45,14 +51,32 @@ linwinkey
 
 Requires CMake (≥ 3.20), a C++20 compiler, and Qt6 (`qt6-base-dev`).
 
+1. Install build dependencies (Debian / Ubuntu / Linux Mint):
+
 ```bash
+sudo apt update
+sudo apt install -y git cmake g++ qt6-base-dev dpkg-dev
+```
+
+2. Clone and build:
+
+```bash
+git clone https://github.com/individu42/linwinkey.git
+cd linwinkey
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build build -j
 ```
 
-To build a `.deb` package:
+3. Run directly, install system-wide, or build a `.deb` package:
 
 ```bash
+# Run without installing
+./build/linwinkey
+
+# Or install system-wide
+sudo cmake --install build
+
+# Or build a .deb package
 cpack --config build/CPackConfig.cmake -B build
 ```
 
