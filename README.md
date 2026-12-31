@@ -24,6 +24,7 @@ A lightweight C++20 / Qt6 CW serial keyer controller and XML-RPC bridge for Linu
 
 - **Operating System:** Linux (Debian / Ubuntu / Linux Mint). *macOS is not currently supported (serial port discovery scans Linux `/dev/serial/by-id`, `/dev/ttyUSB*`, and `/dev/ttyACM*`).*
 - **Hardware / Protocol:** K1EL WinKeyer serial protocol (`1200 8N2`, DTR high / RTS low) and K3NG / Arduino WinKeyer emulators.
+  - *Recommended:* **Arduino Nano** running the [K3NG CW Keyer](https://github.com/k3ng/k3ng_cw_keyer) sketch ([download sketch ZIP](https://github.com/k3ng/k3ng_cw_keyer/archive/refs/heads/master.zip)) with WinKeyer emulation enabled.
 - **Loggers:** **Not1MM** (and other XML-RPC clients compatible with `PyWinKeyerSerial`).
   - *Not1MM note:* Start **LinWinKey before Not1MM** so Not1MM discovers `setspeed` and `clearbuffer` at startup. Speed sync is one-way (`Not1MM` → `LinWinKey`).
 
